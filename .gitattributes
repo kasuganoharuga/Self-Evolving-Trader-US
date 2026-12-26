@@ -1,0 +1,7 @@
+* text=auto
+*.py text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.md text eol=lf
+*.png binary
+web/static/vendor/lightweight-charts.js text eol=lf

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股工作台 · Self-Evolving Trader</title>
+<link rel="icon" href="/static/mark.svg"><link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/auto.css"><link rel="stylesheet" href="/static/journal.css">
+<link rel="stylesheet" href="/static/performance.css">
+<script defer src="/static/dictionary.js"></script>
+<script defer src="/static/languages.js"></script>
+<script defer src="/charts.js"></script><script defer src="/static/app.js"></script>
+</head><body>
+<header>
+ <div class="brand"><img src="/static/mark.svg" width="34" alt=""><span>Self-Evolving <b>Trader</b></span></div>
+ <nav id="sections" aria-label="工作台"><a href="#desk">美股行情</a><a href="#ai-sim">AI 模拟</a><a href="#ai-learning">AI 学习</a><a href="#performance">收益统计</a><a href="#settings">设置</a></nav><span class="spacer"></span>
+ <span id="clock"></span><button class="plain" id="guide">使用说明</button>
+ <button id="lockLive" class="neg" hidden>锁定实盘</button>
+ <button id="broker">IBKR 行情</button><button id="orderTicket">券商订单</button>
+ <button id="schedule" class="paper-tag">预约下单</button>
+</header>
+<main id="deskPage">
+ <aside class="panel watch">
+  <div class="row heading"><h2>自选股 <small id="count"></small></h2><button id="add" aria-label="添加股票" class="square">＋</button></div>
+  <div id="list"></div>
+  <div class="bottom">
+   <div class="feed">IBKR · 美股常规时段</div>
+   <div class="muted" id="sync"></div>
+   <button class="wide" id="refresh">更新当前行情</button>
+  </div>
+ </aside>
+ <section class="panel graph">
+  <div class="row title"><div><h1><span id="ticker">—</span> <small id="venue"></small></h1><div id="name" class="muted"></div></div>
+   <div class="right"><div id="price">—</div><div class="mono" id="change"></div></div></div>
+  <div id="lastQuote" class="muted"></div>
+  <div class="row controls"><div id="tfs" class="tabs"></div><button class="plain" id="fit">重置视图</button></div>
+  <div id="ohlc" class="mono"></div>
+  <div id="chart"></div>
+  <div class="row footer"><span id="asof"></span><a target="_blank" rel="noreferrer" href="https://www.tradingview.com/">TradingView Charts ↗</a></div>
+  <div id="warn" class="warn" hidden></div>
+  <div class="metrics" id="metrics"></div>
+ </section>
+ <section class="panel side">
+  <div class="row heading"><div class="tabs" id="actions"><button data-tab="ai" class="active">AI 研判</button><button data-tab="trade">模拟交易</button><button data-tab="play">历史回放</button></div></div>
+  <div id="ai" class="pane">
+   <div class="row"><h2>技术面概览</h2><span id="trend" class="tag"></span></div>
+   <div id="trendDetail"></div>
+   <div id="range"></div>
+   <div class="divider"></div>
+   <div class="row"><h2 class="claude"><i>✳</i> Claude 分析</h2><span id="verdict"></span></div>
+   <div id="report"></div>
+   <button id="ask" class="wide primary">用 Claude 分析</button>
+   <p class="muted" id="model"></p>
+   <button id="draft" class="wide">打开模拟订单</button>
+  </div>
+  <form id="trade" class="pane" hidden>
+   <div class="row"><h2 class="instrument"></h2><span class="tag">本地模拟 · USD</span></div>
+   <p id="available"></p>
+   <div id="sides" class="tabs"><button type="button" class="active" data-side="buy">买入</button><button type="button" data-side="sell">卖出</button></div>
+   <label>订单类型<select id="kind"><option value="limit">限价单</option><option value="market">市价单</option></select></label>
+   <div class="pair"><label>股数<input id="qty" type="number" value="1" min="1" max="100000" required></label>
+   <label id="lp">限价 ($)<input id="limit" type="number" min="0.01" step=".01" required></label></div>
+   <div id="protection">
+    <div class="row"><span>保护价 · 选填</span><button type="button" id="atr" class="plain">按 ATR 试填</button></div>
+    <div class="pair"><label>止损 ($)<input type="number" id="stop" min="0.01" step=".01"></label><label>止盈 ($)<input type="number" id="target" min="0.01" step=".01"></label></div>
+   </div>
+   <div id="estimate" class="box"></div>
+   <button id="place" class="primary wide">确认模拟买入</button>
+   <p class="muted" id="next"></p>
+   <p class="muted">成交取提交后下一根完整 30 分钟线，收盘并经过延迟缓冲后结算。挂单持续有效，可在下方撤销。每个品种只允许一张挂单或保护单。</p>
+  </form>
+  <form id="play" class="pane" hidden>
+   <div class="row"><h2 class="instrument"></h2><span class="tag">独立回放</span></div>
+   <p>用历史行情试一笔做多交易。以起点收盘时的 ATR 设置止损，下一根开盘模拟买入，期末平仓。不会写入模拟账户。</p>
+   <div class="pair"><label>回看 K 线数<input id="bars" type="number" min="1" max="120" required value="10"></label>
+    <label>股数<input id="units" type="number" min="1" max="100000" required value="10"></label></div>
+   <div class="pair"><label>止损距离 (ATR)<input id="distance" min=".5" max="5" step=".1" required type="number" value="1.5"></label>
+   <label>目标盈亏比<input id="reward" min=".5" max="6" step=".1" required type="number" value="2"></label></div>
+   <button class="wide primary">运行回放</button>
+   <div id="result" aria-live="polite"></div>
+   <p class="muted">固定条件的单笔情景测试，未调用 Claude，也不代表策略胜率。回放结束后可在图上查看成交位置。</p>
+  </form>
+ </section>
+ <section class="panel portfolio">
+   <div class="row"><h2>模拟账户 <small>USD</small></h2><span class="muted">本机账本 · 无杠杆</span></div>
+   <div id="balances" class="metrics"></div>
+   <div id="ledgerTabs" class="tabs"><button data-book="positions" class="active">持仓</button><button data-book="orders">挂单</button><button data-book="trades">成交记录</button></div>
+   <div id="ledger"></div>
+ </section>
+</main>
+<section id="autoPage" class="workspace" hidden></section>
+<section id="journalPage" class="workspace" hidden></section>
+<section id="performancePage" class="workspace" hidden></section>
+<section id="settingsPage" class="workspace" hidden></section>
+<dialog id="modal"><div class="row heading"><h2 id="modalTitle"></h2><button id="dismiss" class="square" aria-label="关闭">×</button></div><div id="modalContent"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script defer src="/static/ticket.js"></script>
+<script defer src="/static/schedule.js"></script>
+<script defer src="/static/desktop.js"></script>
+<script defer src="/static/journal.js"></script>
+<script defer src="/static/performance.js"></script>
+<script defer src="/static/auto.js"></script>
+</body></html>

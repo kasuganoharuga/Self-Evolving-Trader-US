@@ -1,0 +1,48 @@
+#pMetrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#pMetrics>div{display:grid;align-content:space-between;gap:6px;padding:17px 18px;border:1px solid var(--line);background:linear-gradient(120deg,#142333,#101a27);border-radius:12px}
+#pMetrics span{color:#c7d5e3;font-size:13px}
+#pMetrics strong{font:600 clamp(18px,1.65vw,27px)/1.4 "Segoe UI",sans-serif;overflow-wrap:anywhere}
+#pMetrics small{margin:0}
+#performancePage .panel{margin-top:16px}
+#performancePage .row,#pKey,.pTools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#pSwitch{display:inline-flex;border:1px solid var(--line);padding:3px;border-radius:9px;background:#0c141e}
+#pPeriod{width:auto;margin:0;height:39px;font-size:13px}
+#performancePage .pTools{max-width:100%}
+#performancePage .pTools button{white-space:nowrap}
+#performancePage h1{margin:0}
+#pReview>div:first-child{padding-left:10px}
+#pSwitch button{background:none;border:0;padding:6px 14px;color:var(--muted)}
+#pSwitch [aria-pressed=true]{background:#183936;color:var(--up)}
+#pSwitch [aria-pressed=true][data-book=live]{background:#422c23;color:var(--gold)}
+#pNote,#pEmpty,#pTake,#performancePage details p{margin:10px 0}
+#pEmpty{border-inline-start:2px solid var(--gold);padding:8px 12px;background:#232323;color:#f4d6a0;font-size:13px}
+#pKey{font-size:13px;margin:18px 0 6px}
+#pKey b{font-weight:500;color:var(--up)}
+#pKey b:before{content:'';display:inline-block;border-bottom:3px solid currentColor;border-radius:2px;width:17px;vertical-align:middle;margin-right:7px}
+#pKey #pMarket{color:#91b3ff;margin-left:10px}
+#pStamp{margin-left:auto;color:var(--muted)}
+#pPlot{min-width:0;cursor:crosshair}
+#pPlot svg{display:block}
+#pPlot text{font:11px Consolas,monospace;fill:#98abc1}
+#pReview{display:grid;grid-template-columns:1.2fr 1fr 1fr;margin:18px 0;border-block:1px solid var(--line)}
+#pReview>div{display:grid;gap:7px;padding:12px 6px;text-align:right;grid-template-rows:repeat(5,minmax(22px,auto))}
+#pReview>div:first-child{text-align:left;color:var(--muted)}
+#pReview>div:nth-child(2){background:#12232e}
+#pDays th,#pDays td{text-align:right}
+#pDays th:first-child,#pDays td:first-child{text-align:left}
+#pMore{display:block;margin:12px auto 0}
+#languageSettings label{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#languageSettings select{max-width:55%}
+#languageSettings p{margin-top:9px}
+header{gap:12px}
+#sections{max-width:100%;overflow-x:auto;scrollbar-width:thin}
+#sections a{padding:7px 9px}
+html:not([lang="zh-CN"]) button:not(header button,#sections a,#jNav button){white-space:normal}
+html:not([lang="zh-CN"]) .workspace .row{flex-wrap:wrap}
+html:not([lang="zh-CN"]) .workspace .row>span{overflow-wrap:anywhere}
+html:not([lang="zh-CN"]) .workspace label{overflow-wrap:anywhere}
+@media(max-width:1550px){header .brand span{display:none}}
+@media(max-width:1250px){#clock{display:none}}
+@media(max-width:1140px){header{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 2vw;gap:8px}.desk{padding-left:8px}#pMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:955px) and (max-width:1140px){#pMetrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#pMetrics>div{padding:14px 12px}}
+@media(max-width:780px){#sections{order:5;width:100%;justify-content:flex-start}#sections a{font-size:12px;padding:6px}#pMetrics{grid-template-columns:1fr 1fr;gap:8px}#pMetrics>div{padding:12px}#pMetrics>div:last-child{grid-column:span 2}#performancePage .panel{padding:14px 12px}#pReview>div{font-size:12px}#pKey{gap:6px;font-size:12px}#pKey #pMarket{margin-left:2px}.pTools{gap:6px}#pPeriod{max-width:100%}#pReview{grid-template-columns:1fr 1fr 1fr}#pReview>div{overflow-wrap:anywhere;grid-template-rows:repeat(5,auto);grid-row:span 5;grid-template-rows:subgrid}}
